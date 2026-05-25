@@ -1,0 +1,19 @@
+<view class="page about-page">
+  <view class="settings-card">
+    <view class="card-title">关于我们</view>
+    <view class="about-content">
+      <view class="about-item">
+        <text class="about-label">应用名称</text>
+        <text class="about-value">宝宝日常</text>
+      </view>
+      <view class="about-item">
+        <text class="about-label">版本号</text>
+        <text class="about-value">1.0.0</text>
+      </view>
+      <view class="about-item">
+        <text class="about-label">隐私说明</text>
+        <text class="about-desc">所有记录都保存在本机微信小程序缓存中，不上传服务器，也不使用云开发。</text>
+      </view>
+    </view>
+  </view>
+</view>

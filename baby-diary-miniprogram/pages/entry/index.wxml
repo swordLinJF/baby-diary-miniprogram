@@ -1,0 +1,114 @@
+<view class="page entry-page">
+  <view class="content-container">
+    <view class="date-header">
+      <text class="date-text">{{displayDate}} {{displayWeekday}}</text>
+    </view>
+
+    <view class="hero-section">
+      <view class="hero-illustration">
+        <!-- <view class="bottle-illustration">
+          <view class="bottle-body"></view>
+          <view class="bottle-neck"></view>
+          <view class="milk-liquid"></view>
+          <view class="milk-highlight"></view>
+          <view class="star star-1"></view>
+          <view class="star star-2"></view>
+          <view class="glow-dot"></view>
+        </view> -->
+        <view class="hero-data" style="display: flex;flex-direction: column;align-items: flex-start;">
+          <!-- 今天有记录时显示 -->
+          <block wx:if="{{todayCount > 0}}">
+            <text style="font-size:28px;font-weight:600;line-height: 34px;color:#2F2F2B">距离上次喂奶 {{gapText}}</text>
+            <!-- 如果上次是母乳，显示母乳时长 -->
+            <text wx:if="{{lastMilkType === '母乳'}}" style="font-size:14px;font-weight:400;line-height: 34px;color:#8A8A84">今天已喝母乳 {{todayBreastDuration}}</text>
+            <!-- 如果上次是奶粉或瓶装母乳，显示奶量 -->
+            <text wx:else style="font-size:14px;font-weight:400;line-height: 34px;color:#8A8A84">今天已喝{{displayAmount}}ml</text>
+          </block>
+
+          <!-- 今天没有记录时显示 -->
+          <block wx:else>
+            <text style="font-size:22px;font-weight:600;line-height: 34px;color:#2F2F2B">今天还没开始喂奶</text>
+            <text style="font-size:14px;font-weight:400;line-height: 22px;color:#8A8A84">记录第一顿奶，</text>
+            <text style="font-size:14px;font-weight:400;line-height: 22px;color:#8A8A84">开始今天的小日常吧</text>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">喂养类型</view>
+      <view class="type-selector">
+        <view class="type-item {{form.milkType === '母乳' ? 'active' : ''}}" bindtap="selectMilkType" data-type="母乳">母乳</view>
+        <view class="type-item {{form.milkType === '奶粉' ? 'active' : ''}}" bindtap="selectMilkType" data-type="奶粉">奶粉</view>
+        <view class="type-item {{form.milkType === '瓶装母乳' ? 'active' : ''}}" bindtap="selectMilkType" data-type="瓶装母乳">瓶装母乳</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">记录时间</view>
+      <view class="datetime-container">
+        <picker mode="date" value="{{form.date}}" bindchange="onDateChange" style="width: inherit;">
+          <view class="datetime-input">
+            <image class="datetime-icon" src="/assets/icons/calendar.png"></image>
+            <text class="datetime-text">{{form.date}}</text>
+          </view>
+        </picker>
+        <view class="datetime-divider">·</view>
+        <picker mode="time" value="{{form.time}}" bindchange="onTimeChange" style="width: inherit;">
+          <view class="datetime-input">
+            <image class="datetime-icon" src="/assets/icons/time.png"></image>
+            <text class="datetime-text">{{form.time}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view wx:if="{{form.milkType === '母乳'}}" class="card">
+      <view class="card-title">喂奶信息</view>
+      <view class="side-selector">
+        <view class="side-item {{form.breastSide === 'left' ? 'active' : ''}}" bindtap="selectSide" data-side="left">左边</view>
+        <view class="side-item {{form.breastSide === 'right' ? 'active' : ''}}" bindtap="selectSide" data-side="right">右边</view>
+        <view class="side-item {{form.breastSide === 'both' ? 'active' : ''}}" bindtap="selectSide" data-side="both">双边</view>
+      </view>
+      <view class="duration-row">
+        <view wx:if="{{form.breastSide === 'left' || form.breastSide === 'both'}}" class="duration-item">
+          <view class="duration-label">左侧时长</view>
+          <view class="duration-input-wrapper">
+            <image class="datetime-icon" src="/assets/icons/time.png"></image>
+            <input class="duration-input" type="number" value="{{form.leftDuration}}" bindinput="onDurationChange" data-side="left" placeholder="8" />
+            <text class="duration-unit">分钟</text>
+          </view>
+        </view>
+        <view wx:if="{{form.breastSide === 'right' || form.breastSide === 'both'}}" class="duration-item">
+          <view class="duration-label">右侧时长</view>
+          <view class="duration-input-wrapper">
+            <image class="datetime-icon" src="/assets/icons/time.png"></image>
+            <input class="duration-input" type="number" value="{{form.rightDuration}}" bindinput="onDurationChange" data-side="right" placeholder="8" />
+            <text class="duration-unit">分钟</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{form.milkType !== '母乳'}}" class="card">
+      <view class="card-title">奶量</view>
+      <view class="picker-container">
+        <picker-view class="amount-picker" value="{{[amountIndex]}}" bindchange="onAmountChange">
+          <picker-view-column>
+            <view wx:for="{{amountArray}}" wx:key="*this" class="picker-item">{{item}}</view>
+          </picker-view-column>
+        </picker-view>
+        <view class="picker-unit">ml</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">备注</view>
+      <textarea class="note-input" placeholder="例如：今天喝得比较慢" value="{{form.note}}" bindinput="onNoteChange" />
+    </view>
+
+    <view class="save-button" bindtap="saveRecord">
+      <text class="save-text">保存记录</text>
+    </view>
+  </view>
+</view>

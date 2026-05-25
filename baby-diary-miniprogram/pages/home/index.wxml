@@ -1,0 +1,100 @@
+<view class="page home-page">
+  <view class="nav-spacer" style="height: {{navSpacerHeight}}rpx;"></view>
+
+  <view class="content-container">
+    <view class="header-section">
+      <view class="header-left">
+        <view class="date-text">{{displayDate}}</view>
+        <view class="day-text">{{dayOfWeek}}</view>
+        <view class="main-title">今天也认真记录宝宝的一天</view>
+      </view>
+      <view class="header-right">
+        <view class="sun-decoration1" style="width:40px;height:40px"><image src="/assets/icons/sun.png" style="width:100%;height:100%"></image></view>
+        
+      </view>
+    </view>
+
+    <view class="overview-section">
+      <view class="overview-wrapper">
+        <view class="overview-item">
+          <view class="overview-value-wrapper">
+            <text class="overview-value">{{summary.sleepHours}}</text>
+            <text class="overview-unit">时</text>
+          </view>
+          <view class="overview-label">今日睡眠</view>
+          <view class="overview-bar" style="background: #DCEAF2; width: 60%"></view>
+        </view>
+        <view class="overview-item">
+          <view class="overview-value-wrapper">
+            <text class="overview-value">{{summary.milkTotal}}</text>
+            <text class="overview-unit">ml</text>
+          </view>
+          <view class="overview-label">今日喝奶</view>
+          <view class="overview-bar" style="background: #E6C7A8; width: 75%"></view>
+        </view>
+        <view class="overview-item">
+          <view class="overview-value-wrapper">
+            <text class="overview-value">{{summary.poopCount}}</text>
+            <text class="overview-unit">次</text>
+          </view>
+          <view class="overview-label">今日便便</view>
+          <view class="overview-bar" style="background: #D9D7D1; width: 50%"></view>
+        </view>
+        <view class="overview-item add-item" bindtap="tapQuick" data-type="solid">
+          <view class="overview-value-wrapper">
+            <text class="overview-value">{{summary.solidCount}}</text>
+            <text class="overview-unit">次</text>
+          </view>
+          <view class="overview-label">今日辅食</view>
+          <view class="overview-bar" style="background: #BDD6E6; width: 40%"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="quick-section">
+      <view class="section-title">快速记录</view>
+      <view class="quick-grid">
+        <view wx:for="{{quickActions}}" wx:key="type" class="quick-btn" data-type="{{item.type}}" bindtap="tapQuick">
+          <image class="quick-icon" mode="aspectFit" src="{{item.iconPath}}" />
+          <text class="quick-text">{{item.name}}</text>
+          <view class="quick-arrow"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="timeline-section">
+      <view class="timeline-header">
+        <view class="section-title">今日日志</view>
+        <view class="timeline-more" bindtap="goRecords">
+          <text class="timeline-more-text">查看全部</text>
+          <view class="timeline-more-arrow"></view>
+        </view>
+      </view>
+      <view class="timeline-container">
+        <view wx:if="{{todayRecords.length}}">
+          <view wx:for="{{todayRecords}}" wx:key="id" class="timeline-item" bindtap="editRecord" data-id="{{item.id}}">
+            <view class="timeline-time">{{item.timeText}}</view>
+            <view class="timeline-middle">
+              <view class="timeline-dot-wrapper">
+                <view class="timeline-dot" style="background: {{item.color}}"></view>
+              </view>
+              <view class="timeline-name">{{item.typeName}}</view>
+            </view>
+            <view class="timeline-detail">{{item.title}}</view>
+            <view class="timeline-arrow"></view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">
+          <view class="empty-illustration">
+            <view class="empty-icon bottle"></view>
+            <view class="empty-icon moon"></view>
+            <view class="empty-icon star"></view>
+          </view>
+          <view class="empty-main">今天还没有记录</view>
+          <view class="empty-sub">开始记录宝宝的小日常吧</view>
+          <view class="empty-btn" bindtap="tapQuick" data-type="milk">立即记录</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

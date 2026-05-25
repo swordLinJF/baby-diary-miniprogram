@@ -1,0 +1,21 @@
+{
+  "name": "baby-diary-miniprogram",
+  "version": "1.0.0",
+  "description": "宝宝日常记录小程序",
+  "main": "app.js",
+  "scripts": {
+    "dev": "echo '请在微信开发者工具中打开项目'",
+    "build": "echo '请在微信开发者工具中构建'"
+  },
+  "keywords": [
+    "miniprogram",
+    "baby",
+    "diary"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@lspriv/wx-calendar": "^1.7.0",
+    "@vant/weapp": "^1.11.6"
+  }
+}

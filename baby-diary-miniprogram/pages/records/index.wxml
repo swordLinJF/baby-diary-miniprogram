@@ -1,0 +1,180 @@
+<view class="page records-page">
+  <!-- 顶部栏：时间范围 + 维度切换 -->
+  <view class="top-bar">
+    <view class="date-selector" bindtap="toggleDateRange">
+      <text class="date-text">{{dateRangeText}}</text>
+      <text class="date-arrow">▼</text>
+    </view>
+    <view class="segmented-control">
+      <view class="segment-item {{timeRange === 'day' ? 'active' : ''}}" bindtap="changeTimeRange" data-range="day">日</view>
+      <view class="segment-item {{timeRange === 'week' ? 'active' : ''}}" bindtap="changeTimeRange" data-range="week">周</view>
+      <view class="segment-item {{timeRange === 'month' ? 'active' : ''}}" bindtap="changeTimeRange" data-range="month">月</view>
+    </view>
+  </view>
+
+  <!-- 分类筛选栏 -->
+  <view class="filter-scroll-container">
+    <scroll-view scroll-x class="filter-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="filter-chips">
+        <view 
+          wx:for="{{filterTypes}}" 
+          wx:key="type"
+          class="filter-chip {{activeFilter === item.type ? 'active' : ''}}"
+          bindtap="changeFilter"
+          data-type="{{item.type}}"
+        >
+          {{item.name}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 时间流列表 -->
+  <scroll-view scroll-y class="timeline-scroll" style="margin-top: 20px;" enhanced>
+    <view class="timeline-container">
+      <!-- 按日期分组 -->
+      <block wx:if="{{groupedRecords.length > 0}}">
+        <view wx:for="{{groupedRecords}}" wx:key="date" class="date-group">
+          <!-- 日期标题 -->
+          <view class="date-header">
+            <text class="date-title">{{item.dateLabel}}</text>
+          </view>
+
+          <!-- 时间流卡片 -->
+          <view wx:for="{{item.records}}" wx:key="id" class="timeline-item">
+            <!-- 时间轴 -->
+            <view class="timeline-axis">
+              <view class="time-text">{{item.timeText}}</view>
+              <view class="axis-dot"></view>
+            </view>
+
+            <!-- 记录卡片 -->
+            <view class="record-card" bindtap="editRecord" data-id="{{item.id}}">
+              <!-- 类型行 -->
+              <view class="card-type">
+                <view class="type-icon"><image src="{{item.typeIcon}}"></image></view>
+                <text class="type-name">{{item.typeName}}</text>
+              </view>
+
+              <!-- 核心数据 -->
+              <view class="card-main">
+                <text class="main-value">{{item.mainValue}}</text>
+              </view>
+
+              <!-- 辅助标签 -->
+              <view wx:if="{{item.tags && item.tags.length > 0}}" class="card-tags">
+                <text wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag" class="tag">{{tag}}</text>
+              </view>
+
+              <!-- 备注 -->
+              <view wx:if="{{item.note}}" class="card-note">
+                <text>{{item.note}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 无记录 -->
+      <view wx:else class="empty-state">
+        <view class="empty-illustration">
+          <view class="empty-timeline"></view>
+          <view class="empty-dot dot1"></view>
+          <view class="empty-dot dot2"></view>
+          <view class="empty-dot dot3"></view>
+          <view class="empty-glow"></view>
+        </view>
+        <text class="empty-text">{{emptyText}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 悬浮新增按钮 -->
+  <!-- <view class="fab-btn" bindtap="toggleFabMenu">
+    <text class="fab-icon">+</text>
+  </view> -->
+
+  <!-- 新增菜单 -->
+  <!-- <view wx:if="{{fabMenuOpen}}" class="fab-overlay" bindtap="toggleFabMenu">
+    <view class="fab-menu" catchtap="">
+      <view class="fab-menu-header">
+        <text>新增记录</text>
+      </view>
+      <view class="menu-grid">
+        <view wx:for="{{entryTypes}}" wx:key="type" class="menu-item" bindtap="goEntry" data-type="{{item.type}}">
+          <view class="menu-icon">{{item.icon}}</view>
+          <text class="menu-label">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="menu-cancel" bindtap="toggleFabMenu">取消</view>
+    </view>
+  </view> -->
+
+  <!-- 日视图：单个日期选择 -->
+<van-calendar
+  show="{{dateRangeVisible && timeRange === 'day'}}"
+  type="single"
+  color="#2F2F2B"
+  title="选择日期"
+  show-confirm="{{false}}"
+  min-date="{{1577808000000}}"
+  bind:confirm="onDayConfirm"
+  bind:close="closeDateRange"
+>
+  <view slot="footer" class="calendar-footer">
+    <view class="calendar-btn cancel" bindtap="closeDateRange">取消</view>
+    <view class="calendar-btn confirm" bindtap="onDayConfirmClick">确定</view>
+  </view>
+</van-calendar>
+
+<!-- 周视图：日期范围选择 -->
+<van-calendar
+  show="{{dateRangeVisible && timeRange === 'week'}}"
+  type="range"
+  color="#2F2F2B"
+  title="选择日期范围"
+  show-confirm="{{false}}"
+  min-date="{{1577808000000}}"
+  max-range="{{7}}"
+  bind:confirm="onRangeConfirm"
+  bind:close="closeDateRange"
+>
+  <view slot="footer" class="calendar-footer">
+    <view class="calendar-btn cancel" bindtap="closeDateRange">取消</view>
+    <view class="calendar-btn confirm" bindtap="onRangeConfirmClick">确定</view>
+  </view>
+</van-calendar>
+
+
+  
+  <!-- 月视图：月份选择 -->
+  <view wx:if="{{timeRange === 'month' && dateRangeVisible}}" class="overlay" bindtap="closeDateRange">
+    <view class="bottom-sheet" catchtap="stopPropagation">
+      <view class="custom-date-picker">
+        <view class="sheet-header">选择月份</view>
+        <view class="month-selector">
+          <view class="year-nav">
+            <view class="year-btn" bindtap="prevYear">←</view>
+            <view class="current-year">{{customPickerYear}}年</view>
+            <view class="year-btn" bindtap="nextYear">→</view>
+          </view>
+          <view class="month-grid">
+            <view 
+              wx:for="{{12}}" 
+              wx:key="index"
+              class="month-item {{customSelectedMonth === index + 1 ? 'active' : ''}}"
+              bindtap="selectMonth"
+              data-month="{{index + 1}}"
+            >
+              {{index + 1}}月
+            </view>
+          </view>
+        </view>
+        <view class="date-picker-buttons">
+          <view class="picker-btn cancel-btn" bindtap="closeDateRange">取消</view>
+          <view class="picker-btn confirm-btn" bindtap="confirmCustomDateRange">确定</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

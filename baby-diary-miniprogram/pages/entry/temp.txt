@@ -1,0 +1,332 @@
+.entry-page {
+  min-height: 100vh;
+  padding: 0 24rpx 46rpx;
+  overflow-x: hidden;
+}
+
+.theme-milk {
+  background: linear-gradient(180deg, #FFE2EC 0%, #FFF7FA 100%);
+}
+
+.theme-solid {
+  background: linear-gradient(180deg, #FFDCCB 0%, #FFF7F1 100%);
+}
+
+.theme-poop,
+.theme-diaper {
+  background: linear-gradient(180deg, #FFECC5 0%, #FFF9ED 100%);
+}
+
+.theme-water,
+.theme-bath {
+  background: linear-gradient(180deg, #DDF1FF 0%, #F4FAFF 100%);
+}
+
+.theme-supplement {
+  background: linear-gradient(180deg, #DDF7F7 0%, #F3FFFF 100%);
+}
+
+.theme-sleep {
+  background: linear-gradient(180deg, #ECE6FF 0%, #FBF8FF 100%);
+}
+
+.theme-temperature {
+  background: linear-gradient(180deg, #FFE4EA 0%, #FFF8FA 100%);
+}
+
+.entry-nav {
+  position: relative;
+  display: flex;
+  height: 88rpx;
+  align-items: center;
+  justify-content: flex-start;
+  padding-right: 190rpx;
+}
+
+.close,
+.nav-holder {
+  width: 72rpx;
+  height: 72rpx;
+}
+
+.close {
+  position: relative;
+  z-index: 2;
+  color: #1C1C1E;
+  font-size: 66rpx;
+  font-weight: 300;
+  line-height: 62rpx;
+}
+
+.entry-title {
+  position: absolute;
+  left: 120rpx;
+  right: 190rpx;
+  text-align: center;
+  color: #1C1C1E;
+  font-size: 36rpx;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entry-card {
+  min-height: 1040rpx;
+  margin-top: 46rpx;
+  padding: 48rpx 24rpx 34rpx;
+  border-radius: 16rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 22rpx rgba(0, 0, 0, 0.04);
+}
+
+.hero-icon,
+.diaper-hero,
+.bath-hero,
+.sleep-hero,
+.temp-hero {
+  display: block;
+  width: 136rpx;
+  height: 136rpx;
+  margin: 0 auto 56rpx;
+}
+
+.segment {
+  display: flex;
+  width: 330rpx;
+  height: 60rpx;
+  margin: 0 auto 64rpx;
+  padding: 4rpx;
+  border-radius: 30rpx;
+  background: #FAFAFA;
+  box-shadow: inset 0 2rpx 10rpx rgba(0, 0, 0, 0.04);
+}
+
+.segment button {
+  flex: 1;
+  border-radius: 28rpx;
+  color: #6F6F75;
+  font-size: 29rpx;
+}
+
+.segment button.active {
+  color: #1C1C1E;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.form-row {
+  display: flex;
+  min-height: 92rpx;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1rpx solid #F2F2F5;
+  color: #1C1C1E;
+  font-size: 34rpx;
+}
+
+.form-row picker,
+.form-row .time-pickers,
+.inline-input {
+  color: #9B9BA0;
+  font-size: 32rpx;
+  text-align: right;
+}
+
+.time-pickers {
+  display: flex;
+  gap: 12rpx;
+}
+
+.amount-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 26rpx;
+  color: #1C1C1E;
+  font-size: 34rpx;
+}
+
+.amount-head button {
+  display: flex;
+  width: 116rpx;
+  flex-direction: column;
+  align-items: center;
+  color: #9B9BA0;
+  font-size: 28rpx;
+}
+
+.amount-head button image {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.amount-head button text {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+}
+
+.bottle-stage {
+  position: relative;
+  height: 560rpx;
+  margin: -4rpx 0 6rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 大奶瓶容器 */
+.bottle-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300rpx;
+  height: 520rpx;
+  z-index: 1;
+}
+
+/* 奶瓶顶部 - 奶嘴 */
+.bottle-nipple {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100rpx;
+  height: 80rpx;
+  background: linear-gradient(180deg, #FFE4E4 0%, #FFD1D1 100%);
+  border-radius: 50% 50% 40% 40%;
+}
+
+/* 奶瓶瓶盖 */
+.bottle-cap {
+  position: absolute;
+  top: 70rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140rpx;
+  height: 40rpx;
+  background: linear-gradient(180deg, #FF6FA3 0%, #FF4F8A 100%);
+  border-radius: 20rpx 20rpx 0 0;
+}
+
+/* 奶瓶瓶身 */
+.bottle-body {
+  position: absolute;
+  top: 110rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220rpx;
+  height: 410rpx;
+  background: linear-gradient(180deg, #FFE8E8 0%, #FFDBDB 100%);
+  border-radius: 20rpx 20rpx 80rpx 80rpx;
+  border: 3rpx solid rgba(255, 111, 163, 0.3);
+  overflow: hidden;
+}
+
+/* 奶瓶刻度线 */
+.bottle-scale {
+  position: absolute;
+  left: 20rpx;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.bottle-scale-line {
+  width: 20rpx;
+  height: 2rpx;
+  background: rgba(255, 111, 163, 0.3);
+}
+
+.amount-picker {
+  position: relative;
+  width: 100%;
+  height: 480rpx;
+  z-index: 2;
+}
+
+.picker-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 88rpx;
+  color: rgba(28, 28, 30, 0.4);
+  font-size: 36rpx;
+  line-height: 88rpx;
+}
+
+/* 选中项样式 */
+.amount-picker::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200rpx;
+  height: 60rpx;
+  border-radius: 30rpx;
+  background: rgba(255, 111, 163, 0.22);
+  z-index: 1;
+}
+
+.water-cup .amount-picker::before {
+  background: rgba(90, 174, 246, 0.2);
+}
+
+/* 左右箭头 */
+.picker-left-arrow {
+  position: absolute;
+  top: 50%;
+  left: 40rpx;
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  border-right: 14rpx solid #FF4F8A;
+  transform: translateY(-50%);
+  z-index: 4;
+}
+
+.picker-right-arrow {
+  position: absolute;
+  top: 50%;
+  right: 40rpx;
+  width: 0;
+  height: 0;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  border-left: 14rpx solid #FF4F8A;
+  transform: translateY(-50%);
+  z-index: 4;
+}
+
+.water-cup .picker-left-arrow {
+  border-right-color: #5AAEF6;
+}
+
+.water-cup .picker-right-arrow {
+  border-left-color: #5AAEF6;
+}
+
+/* 水杯样式 */
+.water-cup .bottle-nipple {
+  background: linear-gradient(180deg, #E5F4FF 0%, #D0ECFF 100%);
+}
+
+.water-cup .bottle-cap {
+  background: linear-gradient(180deg, #5AAEF6 0%, #4DA0EE 100%);
+}
+
+.water-cup .bottle-body {
+  background: linear-gradient(180deg, #E5F4FF 0%, #D0ECFF 100%);
+  border-color: rgba(90, 174, 246, 0.3);
+}
+
+.water-cup .bottle-scale-line {
+  background: rgba(90, 174, 246, 0.3);
+}

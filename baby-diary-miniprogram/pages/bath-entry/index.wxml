@@ -1,0 +1,145 @@
+<view class="page">
+  <view class="content-container">
+    <!-- 顶部日期区 -->
+    <view class="date-header">
+      <text class="date-text">{{displayDate}} {{displayWeekday}}</text>
+    </view>
+
+    <!-- 主视觉区 -->
+    <view class="main-visual">
+      <!-- <view class="illustration">
+        <view class="bathtub"></view>
+        <view class="water"></view>
+        <view class="bubbles">
+          <view class="bubble bubble-1"></view>
+          <view class="bubble bubble-2"></view>
+          <view class="bubble bubble-3"></view>
+          <view class="bubble bubble-4"></view>
+        </view>
+        <view class="sparkles">
+          <view class="sparkle sparkle-1"></view>
+          <view class="sparkle sparkle-2"></view>
+        </view>
+      </view> -->
+      <view class="main-data" style="display: flex;flex-direction: column;align-items: flex-start;">
+        <block wx:if="{{todayCount > 0}}">
+            <text style="font-size:28px;font-weight:600;line-height: 34px;color:#2F2F2B">今天洗澡 {{todayCount}}次</text>
+            <text style="font-size:14px;font-weight:400;line-height: 34px;color:#8A8A84">上次洗澡在 9:40</text>
+          </block>
+          
+          <!-- 今天没有记录时显示 -->
+          <block wx:else>
+            <text style="font-size:22px;font-weight:600;line-height: 34px;color:#2F2F2B">今天还没洗澡</text>
+            <text style="font-size:14px;font-weight:400;line-height: 22px;color:#8A8A84">等会儿会是香香的一天</text>
+            
+          </block>
+        <!-- <text class="duration-text">{{todayDuration}}</text> -->
+      </view>
+      <!-- <view class="sub-text">今天已洗澡 {{todayCount}} 次</view> -->
+    </view>
+
+    <!-- 卡片1：记录方式 -->
+    <view class="card">
+      <view class="card-title">记录方式</view>
+      <view class="segmented-control">
+        <view class="segment-item {{mode === 'quick' ? 'active' : ''}}" bindtap="switchMode" data-mode="quick">
+          <text class="segment-text">快速记录</text>
+        </view>
+        <view class="segment-item {{mode === 'manual' ? 'active' : ''}}" bindtap="switchMode" data-mode="manual">
+          <text class="segment-text">手动补录</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快速记录模式 -->
+    <view wx:if="{{mode === 'quick'}}" class="quick-mode">
+      <view class="card quick-card">
+        <view class="card-title">快速记录</view>
+        
+        <!-- 计时显示 - 洗澡中 -->
+        <view wx:if="{{bathStarted}}" class="timer-display">
+          <view class="timer-label">已洗澡</view>
+          <view class="timer-value">{{currentDuration}}</view>
+        </view>
+        
+        <!-- 计时显示 - 已结束 -->
+        <view wx:if="{{bathEnded}}" class="timer-display">
+          <view class="timer-label">本次洗澡</view>
+          <view class="timer-value">{{currentDuration}}</view>
+        </view>
+        
+        <!-- 按钮区域 -->
+        <view class="quick-buttons">
+          <view class="quick-btn start-btn {{bathStarted || bathEnded ? 'disabled' : ''}}" bindtap="{{bathStarted || bathEnded ? '' : 'startBath'}}">
+            <text class="btn-text">开始洗澡</text>
+          </view>
+          <view class="quick-btn end-btn {{!bathStarted ? 'disabled' : ''}}" bindtap="{{!bathStarted ? '' : 'endBath'}}">
+            <text class="btn-text">结束洗澡</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 手动补录模式 -->
+    <view wx:if="{{mode === 'manual'}}" class="manual-mode">
+      <view class="card">
+        <view class="card-title">洗澡时间</view>
+        <view class="time-section">
+          <view class="time-label">开始时间</view>
+          <view class="datetime-container">
+            <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange" style="width:inherit;">
+              <view class="datetime-input">
+                <image class="datetime-icon" src="/assets/icons/calendar.png"></image>
+                <text class="datetime-text">{{startDate}}</text>
+              </view>
+            </picker>
+            <view class="datetime-divider">·</view>
+            <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange" style="width:inherit;">
+              <view class="datetime-input">
+                <image class="datetime-icon" src="/assets/icons/time.png"></image>
+                <text class="datetime-text">{{startTime}}</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        <view class="time-section" style="margin-top: 12px;">
+          <view class="time-label">结束时间</view>
+          <view class="datetime-container">
+            <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange" style="width:inherit;">
+              <view class="datetime-input">
+                <image class="datetime-icon" src="/assets/icons/calendar.png"></image>
+                <text class="datetime-text">{{endDate}}</text>
+              </view>
+            </picker>
+            <view class="datetime-divider">·</view>
+            <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange" style="width:inherit;">
+              <view class="datetime-input">
+                <image class="datetime-icon" src="/assets/icons/time.png"></image>
+                <text class="datetime-text">{{endTime}}</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <!-- 自动计算结果卡片 -->
+      <view class="card">
+        <view class="card-title">总洗澡时长</view>
+        <view class="duration-display">
+          <text class="duration-value">{{bathDuration}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注卡片 -->
+    <view class="card">
+      <view class="card-title">备注</view>
+      <textarea class="note-input" placeholder="例如：今天洗澡很开心" value="{{note}}" bindinput="onNoteChange"></textarea>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-button" bindtap="saveRecord">
+      <text class="save-text">保存记录</text>
+    </view>
+  </view>
+</view>

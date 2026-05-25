@@ -1,0 +1,571 @@
+<view class="page stats-page">
+  <view class="content-container">
+    <!-- 顶部时间范围区 -->
+    <!-- 顶部时间范围区 -->
+    <view class="top-bar">
+      <view class="date-selector" bindtap="toggleDateRange">
+        <text class="date-text">{{dateRangeText}}</text>
+        <text class="date-arrow">▼</text>
+      </view>
+      <view class="segmented-control">
+        <view class="segment-item {{timeRange === 'day' ? 'active' : ''}}" bindtap="changeTimeRange" data-range="day">日</view>
+        <view class="segment-item {{timeRange === 'week' ? 'active' : ''}}" bindtap="changeTimeRange" data-range="week">周</view>
+        <view class="segment-item {{timeRange === 'month' ? 'active' : ''}}" bindtap="changeTimeRange" data-range="month">月</view>
+      </view>
+    </view>
+    <!-- 日视图内容 -->
+
+      <!-- 今天概况卡片 -->
+    <!-- 日视图内容 -->
+    <view wx:if="{{timeRange === 'day'}}">
+      <!-- 今天概况卡片 -->
+      <view class="summary-card">
+        <view class="summary-content">
+          <view class="summary-left">
+            <text class="summary-header">今天概况</text>
+            <text class="summary-main">{{daySummaryMain}}</text>
+            <text class="summary-sub">{{daySummarySub}}</text>
+          </view>
+          <view class="summary-decoration">
+            <view class="sun-icon">
+              <view class="sun-face">😊</view>
+            </view>
+          </view>
+      <!-- 睡眠模块 -->
+        </view>
+      </view>
+
+      <!-- 睡眠模块 -->
+      <view class="stat-card">
+        <view class="card-header">
+          <view class="card-title-wrap">
+            <text class="icon">🌙</text>
+            <text class="card-title">睡眠</text>
+          </view>
+          <text class="card-value">{{daySleepTotal}}</text>
+        </view>
+        <view wx:if="{{daySleepData.hasData}}" class="card-content day-view">
+          <view class="sleep-timeline">
+            <view class="timeline-scale">
+              <text class="scale-text">00</text>
+              <text class="scale-text">12</text>
+              <text class="scale-text">24</text>
+            </view>
+            <view class="timeline-bar-container">
+              <view class="timeline-bar">
+                <view wx:for="{{daySleepData.segments}}" wx:key="index" class="sleep-segment" style="left: {{item.left}}%; width: {{item.width}}%;"></view>
+              </view>
+              <view class="timeline-labels">
+                <view wx:for="{{daySleepData.segments}}" wx:key="index" class="segment-label" style="left: calc({{item.left}}% + {{item.width}}%/2);">{{item.label}}</view>
+              </view>
+            </view>
+          </view>
+          <view class="compare-text" style="color: {{daySleepData.trendColor}};">{{daySleepData.compareText}}</view>
+        </view>
+        <view wx:else class="empty-state">
+      <!-- 喝奶模块 -->
+          <text class="empty-text">今天还没有睡眠记录</text>
+        </view>
+      </view>
+
+      <!-- 喝奶模块 -->
+      <view class="stat-card">
+        <view class="card-header">
+          <view class="card-title-wrap">
+            <text class="icon">🍼</text>
+            <text class="card-title">喝奶</text>
+          </view>
+          <text class="card-value">{{dayMilkTotal}}</text>
+        </view>
+        <view wx:if="{{dayMilkData.hasData}}" class="card-content day-view">
+          <view class="milk-bar-chart">
+            <view class="chart-y-axis">
+              <text class="y-label" wx:for="{{dayMilkData.yTicks}}" wx:key="ytick" wx:for-item="tick">{{tick.label}}</text>
+            </view>
+            <view class="chart-area">
+              <view class="milk-bars">
+                <view wx:for="{{dayMilkData.hours}}" wx:key="hour" class="milk-bar-container">
+                  <view class="milk-bar" style="height: {{item.height}}%;"></view>
+                </view>
+              </view>
+              <view class="chart-x-axis">
+                <text class="x-label" wx:for="{{dayMilkData.hours}}" wx:key="xlabel">{{item.hourLabel}}时</text>
+              </view>
+            </view>
+          </view>
+          <view class="milk-count-text">今天喝奶 {{dayMilkData.count}} 次</view>
+        </view>
+      <!-- 体温模块 -->
+        <view wx:else class="empty-state">
+          <text class="empty-text">今天还没有喝奶记录</text>
+        </view>
+      </view>
+
+      <!-- 体温模块 -->
+      <view class="stat-card">
+        <view class="card-header">
+          <view class="card-title-wrap">
+            <text class="icon">🌡️</text>
+            <text class="card-title">体温</text>
+          </view>
+          <text class="card-value">平均 {{dayTempAvg}}</text>
+        </view>
+        <view wx:if="{{dayTempData.hasData}}" class="card-content day-view">
+          <view class="temp-chart-wrapper">
+            <view class="temp-chart">
+              <view class="temp-y-axis">
+                <text class="y-label" wx:for="{{dayTempData.yTicks}}" wx:key="ytick" wx:for-item="tick">{{tick.label}}</text>
+              </view>
+              <view class="temp-chart-area">
+                <view class="temp-line">
+                  <view wx:for="{{dayTempData.points}}" wx:key="index" class="temp-point" style="left: {{item.x}}%; bottom: {{item.y}}%;"></view>
+                </view>
+              </view>
+            </view>
+            <view class="temp-x-axis">
+              <text class="temp-x-label" wx:for="{{dayTempData.labels}}" wx:key="label">{{item}}</text>
+            </view>
+          </view>
+          <view class="compare-text" style="color: {{dayTempData.trendColor}};">{{dayTempData.compareText}}</view>
+      <!-- 辅食和便便并排 -->
+        </view>
+        <!-- 辅食模块 -->
+        <view wx:else class="empty-state">
+          <text class="empty-text">今天还没有体温记录</text>
+        </view>
+      </view>
+
+      <!-- 辅食和便便并排 -->
+      <view class="bottom-cards-row">
+        <!-- 辅食模块 -->
+        <view class="stat-card half-card">
+          <view class="card-header half-card-header">
+            <view class="card-title-wrap">
+              <text class="card-title small-title">辅食</text>
+            </view>
+            <text class="card-value">{{daySolidCount}}</text>
+          </view>
+          <view wx:if="{{daySolidData.hasData}}" class="card-content day-view">
+            <view class="solid-timeline">
+              <view wx:for="{{daySolidData.items}}" wx:key="index" class="solid-item">
+                <view class="solid-dot"></view>
+                <view class="solid-text-wrap">
+                  <text class="solid-time">{{item.time}}</text>
+                  <text class="solid-content">{{item.content}}</text>
+                </view>
+        <!-- 便便模块 -->
+              </view>
+            </view>
+          </view>
+          <view wx:else class="empty-state">
+            <text class="empty-text">暂无记录</text>
+          </view>
+        </view>
+
+        <!-- 便便模块 -->
+        <view class="stat-card half-card">
+          <view class="card-header half-card-header">
+            <view class="card-title-wrap">
+              <text class="icon small-icon">💩</text>
+              <text class="card-title small-title">便便</text>
+            </view>
+            <text class="card-value">{{dayPoopCount}}</text>
+          </view>
+          <view wx:if="{{dayPoopData.hasData}}" class="card-content day-view">
+            <view class="poop-timeline">
+              <view wx:for="{{dayPoopData.items}}" wx:key="index" class="poop-item">
+                <view class="poop-dot"></view>
+                <text class="poop-time">{{item.time}}</text>
+      <!-- 洗澡模块另起一行 -->
+              </view>
+        <!-- 多次洗澡的情况 -->
+            </view>
+          </view>
+          <view wx:else class="empty-state">
+            <text class="empty-text">暂无记录</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 洗澡模块另起一行 -->
+      <view class="stat-card bath-card">
+        <!-- 多次洗澡的情况 -->
+        <view wx:if="{{dayBathData.hasData && dayBathData.isMultiple}}">
+          <view class="bath-multiple-header">
+            <view class="bath-multiple-title-wrap">
+              <text class="icon small-icon">🛁</text>
+              <text class="card-title">洗澡</text>
+            </view>
+            <text class="bath-count">今天 {{dayBathData.count}} 次</text>
+          </view>
+          <view class="divider"></view>
+          
+          <view class="bath-multiple-list">
+            <view wx:for="{{dayBathData.items}}" wx:key="index" class="bath-multiple-item">
+              <text class="bath-multiple-time">{{item.time}}</text>
+              <text class="bath-multiple-info">{{item.type}} · {{item.minutes}}min</text>
+            </view>
+        <!-- 单次洗澡的情况 -->
+          </view>
+          
+          <view class="divider"></view>
+          <view class="bath-total-wrap">
+            <text class="bath-total-label">总时长：</text>
+            <text class="bath-total-value">{{dayBathData.totalDuration}}min</text>
+          </view>
+          <view wx:if="{{dayBathData.compareText}}" class="compare-text" style="color: {{dayBathData.trendColor}};">{{dayBathData.compareText}}</view>
+          <view class="divider"></view>
+        </view>
+        
+        <!-- 单次洗澡的情况 -->
+        <view wx:elif="{{dayBathData.hasData}}">
+          <view class="card-header">
+            <view class="card-title-wrap">
+              <text class="icon small-icon">🛁</text>
+              <text class="card-title">洗澡</text>
+            </view>
+            <text class="card-value">{{dayBathDuration}}</text>
+          </view>
+          <view class="card-content day-view bath-view">
+            <view class="bath-big-number">{{dayBathData.bigNumber}}分钟</view>
+        <!-- 无记录的情况 -->
+            <view class="bath-times">
+              <text class="bath-label">开始：</text>
+              <text class="bath-time">{{dayBathData.startTime}}</text>
+            </view>
+            <view class="bath-times">
+      <!-- 底部空状态卡片 -->
+              <text class="bath-label">结束：</text>
+              <text class="bath-time">{{dayBathData.endTime}}</text>
+            </view>
+            <view wx:if="{{dayBathData.compareText}}" class="compare-text" style="color: {{dayBathData.trendColor}};">{{dayBathData.compareText}}</view>
+          </view>
+        </view>
+        
+        <!-- 无记录的情况 -->
+        <view wx:else class="empty-state">
+          <text class="empty-text">暂无记录</text>
+        </view>
+    <!-- 周/月视图内容 -->
+      </view>
+      <!-- 趋势总结卡片 -->
+
+      <!-- 底部空状态卡片 -->
+      <view class="empty-card">
+        <view class="empty-card-decoration">
+          <view class="clock-icon">⏰</view>
+        </view>
+      <!-- 睡眠模块统计 -->
+        <view class="empty-card-content">
+          <text class="empty-card-title">今天还没有足够数据</text>
+          <text class="empty-card-desc">继续记录，帮助我们更好地了解宝宝的生活节奏</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 周/月视图内容 -->
+    <view wx:else>
+      <!-- 趋势总结卡片 -->
+      <view class="summary-card">
+        <view class="summary-header">最近规律</view>
+        <view class="summary-main">{{summaryMain}}</view>
+        <view class="summary-sub">{{summarySub}}</view>
+      </view>
+
+      <!-- 睡眠模块统计 -->
+      <view class="stat-card">
+        <view class="card-header">
+          <text class="card-title">睡眠</text>
+          <view class="card-value-wrapper">
+            <text wx:if="{{selectedDateRange === 'month'}}" class="card-prefix">本月</text>
+            <text wx:if="{{selectedDateRange === 'custom'}}" class="card-prefix">自定义</text>
+            <text class="card-value">{{sleepData.value}}</text>
+            <text wx:if="{{sleepData.trendText}}" class="card-trend" style="color: {{sleepData.trendColor}};">{{sleepData.trendText}}</text>
+          </view>
+        </view>
+        <view wx:if="{{sleepData.hasData}}" class="card-content">
+          <view class="trend-desc" style="color: {{sleepData.trendColor}};">{{sleepData.compareText}}</view>
+          <view class="chart-container">
+            <view class="line-chart-wrapper">
+              <view class="chart-y-axis">
+                <text wx:for="{{sleepData.yTicks}}" wx:key="index" class="y-label">{{item.label}}</text>
+              </view>
+              <view class="line-chart">
+                <view class="line-segments">
+      <!-- 喝奶模块统计 -->
+                  <view wx:for="{{sleepData.lineSegments}}" wx:key="index" class="line-segment" style="left: {{item.x}}%; top: {{100 - item.y}}%; width: {{item.width}}%; transform: rotate({{-item.angle}}deg);"></view>
+                </view>
+                <view class="line-points">
+                  <view wx:for="{{sleepData.points}}" wx:key="index" class="line-point" style="left: {{item.x}}%; bottom: {{item.y}}%;"></view>
+                </view>
+              </view>
+            </view>
+            <view class="chart-x-axis">
+              <text class="x-label" wx:for="{{sleepData.labels}}" wx:key="xlab">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">
+          <text class="empty-text">需要至少2天记录</text>
+        </view>
+      </view>
+
+      <!-- 喝奶模块统计 -->
+      <view class="stat-card">
+        <view class="card-header">
+          <text class="card-title">喝奶</text>
+          <view class="card-value-wrapper">
+            <text wx:if="{{selectedDateRange === 'month'}}" class="card-prefix">本月</text>
+            <text wx:if="{{selectedDateRange === 'custom'}}" class="card-prefix">自定义</text>
+            <text class="card-value">{{milkData.value}}</text>
+            <text wx:if="{{milkData.trendText}}" class="card-trend" style="color: {{milkData.trendColor}};">{{milkData.trendText}}</text>
+          </view>
+        </view>
+        <view wx:if="{{milkData.hasData}}" class="card-content">
+          <view class="trend-desc" style="color: {{milkData.trendColor}};">{{milkData.compareText}}</view>
+          <view class="chart-container">
+            <view class="bar-chart-wrapper">
+              <view class="chart-y-axis">
+      <!-- 体温模块统计 -->
+                <text wx:for="{{milkData.yTicks}}" wx:key="index" class="y-label">{{item.label}}</text>
+              </view>
+              <view class="bar-chart">
+                <view wx:for="{{milkData.bars}}" wx:key="index" class="bar-item">
+                  <view class="bar" style="height: {{item.height}}%;"></view>
+                </view>
+              </view>
+            </view>
+            <view class="chart-x-axis">
+              <text class="x-label" wx:for="{{milkData.labels}}" wx:key="xlab">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">
+          <text class="empty-text">需要至少2天记录</text>
+        </view>
+      </view>
+
+      <!-- 体温模块统计 -->
+      <view class="stat-card">
+        <view class="card-header">
+          <text class="card-title">体温</text>
+          <view class="card-value-wrapper">
+            <text wx:if="{{selectedDateRange === 'month'}}" class="card-prefix">本月</text>
+            <text wx:if="{{selectedDateRange === 'custom'}}" class="card-prefix">自定义</text>
+            <text class="card-value">{{tempData.value}}</text>
+            <text wx:if="{{tempData.trendText}}" class="card-trend" style="color: {{tempData.trendColor}};">{{tempData.trendText}}</text>
+          </view>
+        </view>
+        <view wx:if="{{tempData.hasData}}" class="card-content">
+          <view class="trend-desc" style="color: {{tempData.trendColor}};">{{tempData.compareText}}</view>
+          <view class="chart-container">
+            <view class="line-chart-wrapper">
+              <view class="chart-y-axis">
+                <text wx:for="{{tempData.yTicks}}" wx:key="index" class="y-label">{{item.label}}</text>
+              </view>
+      <!-- 辅食模块统计 -->
+              <view class="line-chart">
+                <view class="line-segments">
+                  <view wx:for="{{tempData.lineSegments}}" wx:key="index" class="line-segment" style="left: {{item.x}}%; top: {{100 - item.y}}%; width: {{item.width}}%; transform: rotate({{-item.angle}}deg);"></view>
+                </view>
+                <view class="line-points">
+                  <view wx:for="{{tempData.points}}" wx:key="index" class="line-point" style="left: {{item.x}}%; bottom: {{item.y}}%;"></view>
+                </view>
+              </view>
+            </view>
+            <view class="chart-x-axis">
+              <text class="x-label" wx:for="{{tempData.labels}}" wx:key="xlab">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">
+          <text class="empty-text">需要至少2天记录</text>
+        </view>
+      </view>
+
+      <!-- 辅食模块统计 -->
+      <view class="stat-card">
+        <view class="card-header">
+          <text class="card-title">辅食</text>
+          <view class="card-value-wrapper">
+            <text wx:if="{{selectedDateRange === 'month'}}" class="card-prefix">本月</text>
+            <text wx:if="{{selectedDateRange === 'custom'}}" class="card-prefix">自定义</text>
+            <text class="card-value">{{solidData.value}}</text>
+            <text wx:if="{{solidData.trendText}}" class="card-trend" style="color: {{solidData.trendColor}};">{{solidData.trendText}}</text>
+          </view>
+        </view>
+        <view wx:if="{{solidData.hasData}}" class="card-content">
+          <view class="trend-desc" style="color: {{solidData.trendColor}};">{{solidData.compareText}}</view>
+          <view class="chart-container">
+            <view class="line-chart-wrapper">
+              <view class="chart-y-axis">
+                <text wx:for="{{solidData.yTicks}}" wx:key="index" class="y-label">{{item.label}}</text>
+      <!-- 便便模块统计 -->
+              </view>
+              <view class="line-chart">
+                <view class="line-segments">
+                  <view wx:for="{{solidData.lineSegments}}" wx:key="index" class="line-segment" style="left: {{item.x}}%; top: {{100 - item.y}}%; width: {{item.width}}%; transform: rotate({{-item.angle}}deg);"></view>
+                </view>
+                <view class="line-points">
+                  <view wx:for="{{solidData.points}}" wx:key="index" class="line-point" style="left: {{item.x}}%; bottom: {{item.y}}%;"></view>
+                </view>
+              </view>
+            </view>
+            <view class="chart-x-axis">
+              <text class="x-label" wx:for="{{solidData.labels}}" wx:key="xlab">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">
+          <text class="empty-text">需要至少2天记录</text>
+        </view>
+      </view>
+
+      <!-- 便便模块统计 -->
+      <view class="stat-card">
+        <view class="card-header">
+          <text class="card-title">便便</text>
+          <view class="card-value-wrapper">
+            <text wx:if="{{selectedDateRange === 'month'}}" class="card-prefix">本月</text>
+            <text wx:if="{{selectedDateRange === 'custom'}}" class="card-prefix">自定义</text>
+            <text class="card-value">{{poopData.value}}</text>
+            <text wx:if="{{poopData.trendText}}" class="card-trend" style="color: {{poopData.trendColor}};">{{poopData.trendText}}</text>
+          </view>
+        </view>
+        <view wx:if="{{poopData.hasData}}" class="card-content">
+          <view class="trend-desc" style="color: {{poopData.trendColor}};">{{poopData.compareText}}</view>
+          <view class="chart-container">
+            <view class="line-chart-wrapper">
+              <view class="chart-y-axis">
+      <!-- 洗澡模块统计 -->
+                <text wx:for="{{poopData.yTicks}}" wx:key="index" class="y-label">{{item.label}}</text>
+              </view>
+              <view class="line-chart">
+                <view class="line-segments">
+                  <view wx:for="{{poopData.lineSegments}}" wx:key="index" class="line-segment" style="left: {{item.x}}%; top: {{100 - item.y}}%; width: {{item.width}}%; transform: rotate({{-item.angle}}deg);"></view>
+                </view>
+                <view class="line-points">
+                  <view wx:for="{{poopData.points}}" wx:key="index" class="line-point" style="left: {{item.x}}%; bottom: {{item.y}}%;"></view>
+                </view>
+              </view>
+            </view>
+            <view class="chart-x-axis">
+              <text class="x-label" wx:for="{{poopData.labels}}" wx:key="xlab">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">
+          <text class="empty-text">需要至少2天记录</text>
+        </view>
+      </view>
+
+      <!-- 洗澡模块统计 -->
+      <view class="stat-card">
+        <view class="card-header">
+          <text class="card-title">洗澡</text>
+          <view class="card-value-wrapper">
+            <text wx:if="{{selectedDateRange === 'month'}}" class="card-prefix">本月</text>
+            <text wx:if="{{selectedDateRange === 'custom'}}" class="card-prefix">自定义</text>
+            <text class="card-value">{{bathData.value}}</text>
+            <text wx:if="{{bathData.trendText}}" class="card-trend" style="color: {{bathData.trendColor}};">{{bathData.trendText}}</text>
+          </view>
+        </view>
+        <view wx:if="{{bathData.hasData}}" class="card-content">
+          <view class="trend-desc" style="color: {{bathData.trendColor}};">{{bathData.compareText}}</view>
+          <view class="chart-container">
+            <view class="line-chart-wrapper">
+              <view class="chart-y-axis">
+                <text wx:for="{{bathData.yTicks}}" wx:key="index" class="y-label">{{item.label}}</text>
+  <!-- 日视图：单个日期选择 -->
+              </view>
+              <view class="line-chart">
+                <view class="line-segments">
+                  <view wx:for="{{bathData.lineSegments}}" wx:key="index" class="line-segment" style="left: {{item.x}}%; top: {{100 - item.y}}%; width: {{item.width}}%; transform: rotate({{-item.angle}}deg);"></view>
+                </view>
+                <view class="line-points">
+                  <view wx:for="{{bathData.points}}" wx:key="index" class="line-point" style="left: {{item.x}}%; bottom: {{item.y}}%;"></view>
+                </view>
+              </view>
+            </view>
+            <view class="chart-x-axis">
+              <text class="x-label" wx:for="{{bathData.labels}}" wx:key="xlab">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">
+          <text class="empty-text">需要至少2天记录</text>
+  <!-- 周视图：日期范围选择 -->
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日视图：单个日期选择 -->
+  <van-calendar
+    wx:if="{{timeRange === 'day'}}"
+    show="{{dateRangeVisible}}"
+    type="single"
+    color="#7FA77D"
+    title="选择日期"
+    show-confirm="{{false}}"
+    min-date="{{1577808000000}}"
+    bind:confirm="onDayConfirm"
+    bind:close="closeDateRange"
+  >
+    <view slot="footer" class="calendar-footer">
+  <!-- 月视图：月份选择（自定义弹窗） -->
+      <view class="calendar-btn cancel" bindtap="closeDateRange">取消</view>
+      <view class="calendar-btn confirm" bindtap="onDayConfirmClick">确定</view>
+    </view>
+  </van-calendar>
+  
+  <!-- 周视图：日期范围选择 -->
+  <van-calendar
+    wx:if="{{timeRange === 'week'}}"
+    show="{{dateRangeVisible}}"
+    type="range"
+    color="#7FA77D"
+    title="选择日期范围"
+    show-confirm="{{false}}"
+    min-date="{{1577808000000}}"
+    max-range="{{7}}"
+    bind:confirm="onRangeConfirm"
+    bind:close="closeDateRange"
+  >
+    <view slot="footer" class="calendar-footer">
+      <view class="calendar-btn cancel" bindtap="closeDateRange">取消</view>
+      <view class="calendar-btn confirm" bindtap="onRangeConfirmClick">确定</view>
+    </view>
+  </van-calendar>
+  
+  <!-- 月视图：月份选择（自定义弹窗） -->
+  <view wx:if="{{timeRange === 'month' && dateRangeVisible}}" class="overlay" bindtap="closeDateRange">
+    <view class="bottom-sheet" catchtap="stopPropagation">
+      <view class="custom-date-picker">
+        <view class="sheet-header">选择月份</view>
+        <view class="month-selector">
+          <view class="year-nav">
+            <view class="year-btn" bindtap="prevYear">←</view>
+            <view class="current-year">{{customPickerYear}}年</view>
+            <view class="year-btn" bindtap="nextYear">→</view>
+          </view>
+          <view class="month-grid">
+            <view 
+              wx:for="{{12}}" 
+              wx:key="index"
+              class="month-item {{customSelectedMonth === index + 1 ? 'active' : ''}}"
+              bindtap="selectMonth"
+              data-month="{{index + 1}}"
+            >
+              {{index + 1}}月
+            </view>
+          </view>
+        </view>
+        <view class="date-picker-buttons">
+          <view class="picker-btn cancel-btn" bindtap="closeDateRange">取消</view>
+          <view class="picker-btn confirm-btn" bindtap="confirmCustomDateRange">确定</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

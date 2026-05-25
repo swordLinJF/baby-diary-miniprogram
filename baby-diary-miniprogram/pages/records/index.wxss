@@ -1,0 +1,587 @@
+/* Design System */
+page {
+  --page-bg: #F7F6F3;
+  --card-bg: #FFFFFF;
+  --input-bg: #F6F5F2;
+  --primary-text: #2F2F2B;
+  --secondary-text: #8A8A84;
+  --tertiary-text: #9A9A94;
+  --border-color: #ECEAE5;
+  --accent-color: #2F2F2B;
+  --timeline-line: #E5E2DC;
+  --timeline-dot: #D5D0C7;
+}
+
+.page {
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+/* 顶部栏 */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  margin: 12px 20px 0;
+  padding: 0;
+}
+
+/* 时间选择器 */
+.date-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.date-text {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--primary-text);
+}
+
+.date-arrow {
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+
+/* 分段控制器 */
+.segmented-control {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  background: #EFEDE8;
+  border-radius: 16px;
+  padding: 3px;
+}
+
+.segment-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary-text);
+  border-radius: 13px;
+  transition: all 0.2s;
+}
+
+.segment-item.active {
+  background: var(--card-bg);
+  color: var(--primary-text);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+/* 分类筛选栏 */
+.filter-scroll-container {
+  margin-top: 16px;
+  padding: 0 20px 20px 0;
+}
+
+.filter-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.filter-chips {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  background: #EFEDE8;
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary-text);
+  transition: all 0.2s;
+}
+
+.filter-chip.active {
+  background: var(--accent-color);
+  color: #FFFFFF;
+}
+
+/* 时间流列表 */
+.timeline-scroll {
+  position: fixed;
+  top: 104px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.timeline-container {
+  padding: 20px 20px 120px;
+}
+
+/* 日期分组 */
+.date-group {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.record-card::before {
+  content: '';
+  position: absolute;
+  left: 44.5px;
+  top: 55px;
+  bottom: 0;
+  width: 1px;
+  background: var(--timeline-line);
+  z-index: 0;
+}
+
+.date-header {
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.date-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary-text);
+}
+
+/* 时间流项 */
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+
+/* 时间轴 */
+.timeline-axis {
+  display: flex;
+  flex-direction: row;
+  width: 54px;
+  flex-shrink: 0;
+  z-index: 1;
+  position: relative;
+  justify-content: space-between;
+  top:20px;
+  align-items: baseline;
+}
+
+.time-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tertiary-text);
+  margin-bottom: 6px;
+  text-align: right;
+  padding-right: 6px;
+  line-height: 1;
+}
+
+.axis-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--timeline-dot);
+  border-radius: 50%;
+  z-index: 1;
+  margin-right: 6px;
+  margin-bottom: 12px;
+}
+
+/* 记录卡片 */
+.record-card {
+  flex: 1;
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+/* 卡片类型行 */
+.card-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.type-icon {
+  font-size: 18px;
+}
+
+.type-icon image {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.type-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secondary-text);
+}
+
+/* 核心数据 */
+.card-main {
+  margin-bottom: 8px;
+}
+
+.main-value {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--primary-text);
+}
+
+/* 辅助标签 */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  background: var(--input-bg);
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--secondary-text);
+}
+
+/* 备注 */
+.card-note {
+  margin-top: 4px;
+}
+
+.card-note text {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--secondary-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.empty-illustration {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 24px;
+}
+
+.empty-timeline {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #DDD7CF;
+  transform: translateX(-50%);
+}
+
+.empty-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #DDD7CF;
+  border-radius: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dot1 {
+  top: 20px;
+}
+
+.dot2 {
+  top: 50%;
+}
+
+.dot3 {
+  top: calc(100% - 28px);
+}
+
+.empty-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(221,215,207,0.3) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+}
+
+.empty-text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--secondary-text);
+  text-align: center;
+}
+
+/* FAB按钮 */
+.fab-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 40px;
+  width: 56px;
+  height: 56px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  z-index: 100;
+}
+
+.fab-icon {
+  font-size: 24px;
+  color: #FFFFFF;
+  font-weight: 300;
+}
+
+/* FAB菜单 */
+.fab-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1000;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fab-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card-bg);
+  border-radius: 24px 24px 0 0;
+  padding: 24px 20px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 1001;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.fab-menu-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.fab-menu-header text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px;
+  background: var(--input-bg);
+  border-radius: 16px;
+}
+
+.menu-icon {
+  font-size: 32px;
+}
+
+.menu-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-text);
+}
+
+.menu-cancel {
+  text-align: center;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--secondary-text);
+  background: var(--input-bg);
+  border-radius: 12px;
+}
+
+/* 日历相关 */
+.calendar-footer {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: var(--card-bg);
+}
+
+.calendar-btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.calendar-btn.cancel {
+  background: var(--input-bg);
+  color: var(--secondary-text);
+}
+
+.calendar-btn.confirm {
+  background: var(--accent-color);
+  color: #FFFFFF;
+}
+
+/* 底部弹窗 */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1000;
+}
+
+.bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card-bg);
+  border-radius: 24px 24px 0 0;
+  padding: 24px 20px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 1001;
+  animation: slideUp 0.3s ease-out;
+}
+
+.custom-date-picker {
+  margin-top: 8px;
+}
+
+.sheet-header {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin-bottom: 20px;
+}
+
+.month-selector {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.year-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.year-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--input-bg);
+  border-radius: 20px;
+  font-size: 18px;
+  color: var(--primary-text);
+}
+
+.current-year {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.month-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  background: var(--input-bg);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--primary-text);
+}
+
+.month-item.active {
+  background: var(--accent-color);
+  color: #FFFFFF;
+}
+
+.date-picker-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.picker-btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.picker-btn.cancel-btn {
+  background: var(--input-bg);
+  color: var(--secondary-text);
+}
+
+.picker-btn.confirm-btn {
+  background: var(--accent-color);
+  color: #FFFFFF;
+}

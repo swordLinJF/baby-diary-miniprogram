@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "统计",
+  "navigationBarBackgroundColor": "#fff7f5",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#fafaf8",
+  "usingComponents": {
+    "van-calendar": "@vant/weapp/calendar/index",
+    "van-popup": "@vant/weapp/popup/index"
+  }
+}

@@ -1,0 +1,74 @@
+<view class="page">
+  <view class="content-container">
+    <!-- 顶部日期区 -->
+    <view class="date-header">
+      <text class="date-text">{{displayDate}} {{displayWeekday}}</text>
+    </view>
+
+    <!-- 主视觉区 -->
+    <view class="main-visual">
+      <view class="temperature-glow"></view>
+      <view class="temperature-display">
+        <text class="temperature-value">{{form.temperature}}</text>
+        <text class="temperature-unit">℃</text>
+      </view>
+    </view>
+
+    <!-- 卡片1：记录时间 -->
+    <view class="card">
+      <view class="card-title">记录时间</view>
+      <view class="datetime-container">
+        <picker mode="date" value="{{form.date}}" bindchange="onDateChange" style="width:inherit;">
+          <view class="datetime-input">
+            <image class="datetime-icon" src="/assets/icons/calendar.png"></image>
+            <text class="datetime-text">{{form.date}}</text>
+          </view>
+        </picker>
+        <view class="datetime-divider">·</view>
+        <picker mode="time" value="{{form.time}}" bindchange="onTimeChange" style="width:inherit;">
+          <view class="datetime-input">
+            <image class="datetime-icon" src="/assets/icons/time.png"></image>
+            <text class="datetime-text">{{form.time}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 卡片2：测量位置 -->
+    <view class="card">
+      <view class="card-title">测量位置</view>
+      <view class="position-buttons">
+        <view class="position-item {{form.position === '腋下' ? 'active' : ''}}" bindtap="selectPosition" data-type="腋下">
+          <text>腋下</text>
+        </view>
+        <view class="position-item {{form.position === '额头' ? 'active' : ''}}" bindtap="selectPosition" data-type="额头">
+          <text>额头</text>
+        </view>
+        <view class="position-item {{form.position === '耳温' ? 'active' : ''}}" bindtap="selectPosition" data-type="耳温">
+          <text>耳温</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 卡片3：体温输入 -->
+    <view class="card">
+      <view class="card-title">体温</view>
+      <picker-view class="picker-container" indicator-style="height: 52px;" value="{{pickerValue}}" bindchange="onPickerChange">
+        <picker-view-column>
+          <view wx:for="{{temperatureRange}}" wx:for-index="idx" wx:key="*this" class="picker-item {{idx === pickerValue[0] ? 'selected' : ''}}">{{item}}</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+
+    <!-- 卡片4：备注 -->
+    <view class="card">
+      <view class="card-title">备注</view>
+      <textarea class="note-input" placeholder="例如：睡前测量" value="{{form.note}}" bindinput="onNoteChange" />
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-button" bindtap="saveRecord">
+      <text class="save-text">保存记录</text>
+    </view>
+  </view>
+</view>

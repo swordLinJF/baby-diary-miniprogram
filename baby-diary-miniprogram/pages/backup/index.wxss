@@ -1,0 +1,77 @@
+.settings-card {
+  margin-bottom: 24rpx;
+  padding: 26rpx 24rpx 30rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 22rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  color: #1C1C1E;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.data-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+  margin-top: 22rpx;
+}
+
+.data-row > view {
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #FDF6F0;
+}
+
+.data-value {
+  color: #1C1C1E;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.data-label {
+  margin-top: 8rpx;
+  color: #8E8E93;
+  font-size: 24rpx;
+}
+
+.secondary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 82rpx;
+  margin-top: 22rpx;
+  border-radius: 42rpx;
+  color: #E8A87C;
+  background: #FDF6F0;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.import-box {
+  min-height: 190rpx;
+}
+
+.clear-btn {
+  margin-top: 22rpx;
+}
+
+.privacy-note {
+  padding: 4rpx 6rpx 34rpx;
+  color: #8E8E93;
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.save-button {
+  margin-top: 28px;
+  height: 54px;
+  background: #2F2F2B;
+  border-radius: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}

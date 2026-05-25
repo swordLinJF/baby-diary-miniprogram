@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/entry/index",
+    "pages/solid-entry/index",
+    "pages/bath-entry/index",
+    "pages/temperature-entry/index",
+    "pages/sleep-entry/index",
+    "pages/poop-entry/index",
+    "pages/records/index",
+    "pages/stats/index",
+    "pages/settings/index",
+    "pages/profile-edit/index",
+    "pages/backup/index",
+    "pages/about/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "宝宝日常",
+    "navigationBarBackgroundColor": "#fff7f5",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fff7f5"
+  },
+  "tabBar": {
+    "color": "#8E8E93",
+    "selectedColor": "#000000",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home_active.png"
+      },
+      {
+        "pagePath": "pages/records/index",
+        "text": "记录",
+        "iconPath": "assets/icons/community.png",
+        "selectedIconPath": "assets/icons/community_active.png"
+      },
+      {
+        "pagePath": "pages/settings/index",
+        "text": "我的",
+        "iconPath": "assets/icons/mine.png",
+        "selectedIconPath": "assets/icons/mine_active.png"
+      }
+    ]
+  },
+  "style": "v2"
+}

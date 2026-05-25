@@ -1,0 +1,86 @@
+<view class="page poop-entry-page">
+  <view class="content-container">
+    <view class="date-header">
+      <text class="date-text">{{displayDate}} {{displayWeekday}}</text>
+    </view>
+
+    <view class="hero-section">
+      <view class="hero-illustration">
+        <!-- <view class="diaper-illustration">
+          <view class="diaper-body"></view>
+          <view class="diaper-tape-left"></view>
+          <view class="diaper-tape-right"></view>
+          <view class="cloud cloud-1"></view>
+          <view class="cloud cloud-2"></view>
+          <view class="star star-1"></view>
+          <view class="star star-2"></view>
+          <view class="star star-3"></view>
+          <view class="glow-dot glow-dot-1"></view>
+          <view class="glow-dot glow-dot-2"></view>
+        </view> -->
+        <view class="hero-data" style="display: flex;flex-direction: column;align-items: flex-start;">
+          <block wx:if="{{todayCount > 0}}">
+          <text style="font-size:28px;font-weight:600;line-height: 34px;color:#2F2F2B">今天记录 {{todayCount}} 次</text>
+          <text style="font-size:14px;font-weight:400;line-height: 34px;color:#8A8A84">最近规律稳定</text>
+        </block>
+          
+          <!-- 今天没有记录时显示 -->
+          <block wx:else>
+          <text style="font-size:22px;font-weight:600;line-height: 34px;color:#2F2F2B">今天还没有便便记录</text>
+          <text style="font-size:14px;font-weight:400;line-height: 22px;color:#8A8A84">慢慢等待今天的小信号</text>
+        </block>
+          <!-- <text class="data-value">{{todayCount}} 次</text>
+          <text class="data-prefix">今天</text> -->
+        </view>
+      </view>
+    </view>
+
+    <view class="card time-card">
+      <view class="card-title">记录时间</view>
+      <view class="datetime-container">
+        <picker mode="date" value="{{form.date}}" bindchange="onDateChange" style="width:inherit;">
+          <view class="datetime-input">
+            <image class="datetime-icon" src="/assets/icons/calendar.png"></image>
+            <text class="datetime-text">{{displayDateOnly}}</text>
+          </view>
+        </picker>
+        <picker mode="time" value="{{form.time}}" bindchange="onTimeChange" style="width:inherit;">
+          <view class="datetime-input">
+            <image class="datetime-icon" src="/assets/icons/time.png"></image>
+            <text class="datetime-text">{{form.time}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 便便状态暂时注释掉
+      <view class="card-title">便便状态</view>
+      <view class="status-buttons">
+        <view class="status-item {{form.status === '正常' ? 'active' : ''}}" bindtap="selectStatus" data-status="正常">正常</view>
+        <view class="status-item {{form.status === '偏稀' ? 'active' : ''}}" bindtap="selectStatus" data-status="偏稀">偏稀</view>
+        <view class="status-item {{form.status === '偏硬' ? 'active' : ''}}" bindtap="selectStatus" data-status="偏硬">偏硬</view>
+        <view class="status-item {{form.color === '黄色' ? 'active' : ''}}" bindtap="selectColor" data-color="黄色">黄色</view>
+        <view class="status-item {{form.color === '绿色' ? 'active' : ''}}" bindtap="selectColor" data-color="绿色">绿色</view>
+      </view>
+    </view>
+    -->
+
+    <view class="card rash-card">
+      <view class="card-title">红屁屁</view>
+      <view class="rash-buttons">
+        <view class="rash-item {{form.rash === '无' ? 'active' : ''}}" bindtap="selectRash" data-rash="无">无</view>
+        <view class="rash-item {{form.rash === '轻微' ? 'active' : ''}}" bindtap="selectRash" data-rash="轻微">轻微</view>
+        <view class="rash-item {{form.rash === '严重' ? 'active' : ''}}" bindtap="selectRash" data-rash="严重">严重</view>
+      </view>
+    </view>
+
+    <view class="card note-card">
+      <view class="card-title">备注</view>
+      <textarea class="note-input" placeholder="例如：今天次数偏多" value="{{form.note}}" bindinput="onNoteChange" />
+    </view>
+
+    <view class="save-button" bindtap="saveRecord">
+      <text class="save-text">保存记录</text>
+    </view>
+  </view>
+</view>

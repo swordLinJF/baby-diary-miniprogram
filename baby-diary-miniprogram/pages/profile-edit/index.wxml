@@ -1,0 +1,26 @@
+<view class="page profile-page">
+  <view class="settings-card">
+    <view class="card-title">宝宝资料</view>
+    <view class="field">
+      <text class="field-label">宝宝昵称</text>
+      <input class="input" value="{{profile.babyName}}" data-field="babyName" bindinput="onProfileInput" placeholder="宝宝" />
+    </view>
+    <view class="field">
+      <text class="field-label">性别</text>
+      <picker range="{{genders}}" value="{{genderIndex}}" bindchange="onGenderChange">
+        <view class="picker-field">{{profile.gender}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="field-label">生日</text>
+      <picker mode="date" value="{{profile.birthday}}" bindchange="onBirthdayChange">
+        <view class="picker-field">{{profile.birthday || "选择生日"}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="field-label">记录人</text>
+      <input class="input" value="{{profile.caretaker}}" data-field="caretaker" bindinput="onProfileInput" placeholder="妈妈" />
+    </view>
+    <button class="form-btn save-button" style="background: #2F2F2B!important;" bindtap="saveProfile">保存资料</button>
+  </view>
+</view>

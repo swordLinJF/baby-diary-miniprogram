@@ -1,0 +1,78 @@
+<view class="page solid-entry-page">
+  <view class="content-container">
+    <view class="date-header">
+      <text class="date-text">{{displayDate}} {{displayWeekday}}</text>
+    </view>
+
+    <view class="hero-section">
+      <view class="hero-illustration">
+     
+      
+          <!--<view class="bowl-illustration">
+         <view class="bowl-body"></view>
+          <view class="bowl-rim"></view>
+          <view class="spoon"></view>
+          <view class="star star-1"></view>
+          <view class="star star-2"></view>
+          <view class="glow-dot glow-dot-1"></view>
+          <view class="glow-dot glow-dot-2"></view>  
+        </view>-->
+        <view class="hero-data" style="display: flex;flex-direction: column;align-items: flex-start;">
+         <!-- <text class="data-value">今天已吃 {{todayCount}} 次</text>-->
+         <block wx:if="{{todayCount > 0}}">
+          <text style="font-size:28px;font-weight:600;line-height: 34px;color:#2F2F2B">今天辅食 {{todayCount}} 次</text>
+          <text style="font-size:14px;font-weight:400;line-height: 34px;color:#8A8A84">最近吃光率不错</text>
+        </block>
+          
+          <!-- 今天没有记录时显示 -->
+          <block wx:else>
+          <text style="font-size:22px;font-weight:600;line-height: 34px;color:#2F2F2B">今天还没吃辅食</text>
+          <text style="font-size:14px;font-weight:400;line-height: 22px;color:#8A8A84">记录今天第一口新味道</text>
+        </block>
+        </view> 
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">记录时间</view>
+      <view class="datetime-container">
+        <picker mode="date" value="{{form.date}}" bindchange="onDateChange" style="width:inherit;">
+          <view class="datetime-input">
+            <image class="datetime-icon" src="/assets/icons/calendar.png"></image>
+            <text class="datetime-text">{{form.date}}</text>
+          </view>
+        </picker>
+        <view class="datetime-divider">·</view>
+        <picker mode="time" value="{{form.time}}" bindchange="onTimeChange" style="width:inherit;">
+          <view class="datetime-input">
+            <image class="datetime-icon" src="/assets/icons/time.png"></image>
+            <text class="datetime-text">{{form.time}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">今天吃了什么</view>
+      <textarea class="food-input" placeholder="例如：南瓜泥、鸡蛋羹" value="{{form.food}}" bindinput="onFoodChange" />
+    </view>
+
+    <view class="card">
+      <view class="card-title">进食情况</view>
+      <view class="appetite-buttons">
+        <view class="appetite-item {{form.appetite === '吃光' ? 'active' : ''}}" bindtap="selectAppetite" data-type="吃光">吃光</view>
+        <view class="appetite-item {{form.appetite === '吃一半' ? 'active' : ''}}" bindtap="selectAppetite" data-type="吃一半">吃一半</view>
+        <view class="appetite-item {{form.appetite === '不吃' ? 'active' : ''}}" bindtap="selectAppetite" data-type="不吃">不吃</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">备注</view>
+      <textarea class="note-input" placeholder="例如：今天不太喜欢吃" value="{{form.note}}" bindinput="onNoteChange" />
+    </view>
+
+    <view class="save-button" bindtap="saveRecord">
+      <text class="save-text">保存记录</text>
+    </view>
+  </view>
+</view>

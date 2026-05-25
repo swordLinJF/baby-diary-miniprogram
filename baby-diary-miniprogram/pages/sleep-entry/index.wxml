@@ -1,0 +1,149 @@
+<view class="page sleep-page">
+  <view class="content-container">
+    <view class="date-header">
+      <text class="date-text">{{displayDate}} {{displayWeekday}}</text>
+    </view>
+
+    <view class="hero-section">
+      <view class="hero-illustration">
+        <view class="sleep-illustration" style="display: flex;flex-direction: column;align-items: flex-start;">
+          
+          <block wx:if="{{displayDuration > 0}}">
+          <text style="font-size:28px;font-weight:600;line-height: 34px;color:#2F2F2B">今天已睡 {{displayDuration}} </text>
+          <text style="font-size:14px;font-weight:400;line-height: 34px;color:#8A8A84">最近一次 2h12m</text>
+        </block>
+          
+          <!-- 今天没有记录时显示 -->
+          <block wx:else>
+          <text style="font-size:22px;font-weight:600;line-height: 34px;color:#2F2F2B">今天还没有睡眠记录</text>
+          <text style="font-size:14px;font-weight:400;line-height: 22px;color:#8A8A84">小宝宝今天还没开始做梦</text>
+        </block>  
+        </view>
+        <view class="hero-data">
+ 
+        </view>
+      </view>
+    </view>
+
+    <view class="card mode-card">
+      <view class="card-title">记录方式</view>
+      <view class="mode-switch">
+        <view class="mode-item {{mode === 'quick' ? 'active' : ''}}" bindtap="switchMode" data-mode="quick">
+          <text class="mode-text">快速记录</text>
+        </view>
+        <view class="mode-item {{mode === 'manual' ? 'active' : ''}}" bindtap="switchMode" data-mode="manual">
+          <text class="mode-text">手动补录</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'quick'}}" class="quick-mode">
+      <view class="card quick-card">
+        <view class="card-title">睡眠时间</view>
+        
+        <view wx:if="{{sleepStarted}}" class="sleep-status">
+          <view class="status-display">
+            <text class="status-label">已睡眠</text>
+            <text class="status-duration">{{sleepDuration}}</text>
+            <text class="status-subtitle">自动记录中...</text>
+          </view>
+          <view class="quick-buttons">
+            <view class="action-button wake-btn" bindtap="endSleep">
+              <text class="btn-text">睡醒了</text>
+            </view>
+          </view>
+        </view>
+        
+        <view wx:elif="{{sleepEnded}}" class="sleep-status">
+          <view class="status-display">
+            <text class="status-label">本次睡眠</text>
+            <text class="status-duration">{{sleepDuration}}</text>
+            <text class="status-subtitle">点击下方按钮保存记录</text>
+          </view>
+        </view>
+        
+        <view wx:else class="sleep-status">
+          <view class="status-display">
+            <text class="status-label">已睡眠</text>
+            <text class="status-duration">0分钟</text>
+            <text class="status-subtitle">准备睡觉啦</text>
+          </view>
+          <view class="quick-buttons">
+            <view class="action-button sleep-btn" bindtap="startSleep">
+              <text class="btn-text">开始睡觉</text>
+            </view>
+            <view class="action-button wake-btn" bindtap="endSleep">
+              <text class="btn-text">睡醒了</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card note-card">
+        <view class="card-title">备注</view>
+        <textarea class="note-input" placeholder="例如：夜醒一次、抱睡" value="{{note}}" bindinput="onNoteChange"></textarea>
+      </view>
+
+      <view class="save-button" bindtap="quickSaveRecord">
+        <text class="save-text">保存记录</text>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'manual'}}" class="manual-mode">
+      <view class="card time-card">
+        <view class="card-title">睡眠时间</view>
+        <view class="time-column">
+          <view class="time-item">
+            <view class="time-label">睡觉时间</view>
+            <view class="datetime-container">
+              <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange" style="width:inherit;">
+                <view class="datetime-input">
+                  <image class="datetime-icon" src="/assets/icons/calendar.png"></image>
+                  <text class="datetime-text">{{startDate}}</text>
+                </view>
+              </picker>
+              <view class="datetime-divider">·</view>
+              <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange" style="width:inherit;">
+                <view class="datetime-input">
+                  <image class="datetime-icon" src="/assets/icons/time.png"></image>
+                  <text class="datetime-text">{{startTime}}</text>
+                </view>
+              </picker>
+            </view>
+          </view>
+          <view class="time-item">
+            <view class="time-label">醒来时间</view>
+            <view class="datetime-container">
+              <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange" style="width:inherit;">
+                <view class="datetime-input">
+                  <image class="datetime-icon" src="/assets/icons/calendar.png"></image>
+                  <text class="datetime-text">{{endDate}}</text>
+                </view>
+              </picker>
+              <view class="datetime-divider">·</view>
+              <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange" style="width:inherit;">
+                <view class="datetime-input">
+                  <image class="datetime-icon" src="/assets/icons/time.png"></image>
+                  <text class="datetime-text">{{endTime}}</text>
+                </view>
+              </picker>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card duration-card">
+        <view class="duration-value">{{sleepDuration}}</view>
+      </view>
+
+      <view class="card note-card">
+        <view class="card-title">备注</view>
+        <textarea class="note-input" placeholder="例如：夜醒一次、抱睡" value="{{note}}" bindinput="onNoteChange"></textarea>
+      </view>
+
+      <view class="save-button" bindtap="saveRecord">
+        <text class="save-text">保存记录</text>
+      </view>
+    </view>
+  </view>
+</view>

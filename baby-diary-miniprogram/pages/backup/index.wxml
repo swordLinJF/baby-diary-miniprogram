@@ -1,0 +1,26 @@
+<view class="page backup-page">
+  <view class="settings-card">
+    <view class="card-title">本地备份</view>
+    <view class="data-row">
+      <view>
+        <view class="data-value">{{recordCount}}</view>
+        <view class="data-label">当前记录数</view>
+      </view>
+      <view>
+        <view class="data-value">{{storageSize}}</view>
+        <view class="data-label">估算占用</view>
+      </view>
+    </view>
+    <button class="secondary-btn save-button" bindtap="exportData">复制备份 JSON</button>
+    <view class="field">
+      <text class="field-label">导入备份 JSON</text>
+      <textarea class="textarea import-box" value="{{importText}}" bindinput="onImportInput" placeholder="粘贴备份内容，导入会覆盖当前本地数据" />
+    </view>
+    <button class="secondary-btn" bindtap="importData">导入备份</button>
+    <button class="save-button danger-btn clear-btn" bindtap="clearData">清空本地数据</button>
+  </view>
+
+  <view class="privacy-note">
+    所有记录都保存在本机微信小程序缓存中，不上传服务器，也不使用云开发。卸载小程序或清理微信缓存可能导致数据丢失，建议定期复制备份。
+  </view>
+</view>
