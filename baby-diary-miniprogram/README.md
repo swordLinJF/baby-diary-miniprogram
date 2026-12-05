@@ -1,51 +1,43 @@
-# 宝宝日常记录小程序
-
-一个只使用微信本地缓存的小程序，用来记录宝宝的喂奶、辅食、睡眠、体温、洗澡、便便、喝水等日常作息。
-
-## 设计思路
-
-- 视觉按 375px 小程序设计稿实现：浅粉背景、白色卡片、16px 大圆角、柔和阴影、粉/橙/紫/蓝/绿分类型主题色。
-- 首页优先服务“快打卡”：喂奶、辅食、睡觉、体温、洗澡、便便、喝水都放在首屏按钮区，更多记录里放营养补剂和换尿布。
-- 顶部显示宝宝资料和今日状态，数据概览显示奶量、睡眠、体温，今日时间线按时间倒序展示。
-- 快捷记录进入独立全屏记录页，喂奶/喝水/辅食/换尿布/洗澡/营养补剂等页面保持同一套母婴风格。
-- 记录页支持按类型和日期筛选，并可删除误记数据。
-- 统计页展示今日汇总、分类次数、近 7 天奶量和睡眠趋势。
-- 设置页可维护宝宝资料，并支持复制 JSON 备份、导入备份、清空本地数据。
-
-## 本地数据
-
-本项目不使用云开发、不调用后端接口。数据只写入微信小程序本地缓存：
-
-- `baby_records`：所有记录
-- `baby_profile`：宝宝资料
-- `baby_active_sleep`：进行中的睡眠计时
-
-注意：卸载小程序或清理微信缓存可能会删除本地数据，正式给用户使用前建议保留“复制备份 JSON”能力。
-
-## 如何运行
-
-1. 打开微信开发者工具。
-2. 选择“导入项目”。
-3. 项目目录选择本文件夹：`baby-diary-miniprogram`。
-4. AppID 可先使用测试号或游客模式。
-5. 编译运行。
-
-## 目录结构
-
-```text
-baby-diary-miniprogram
-├── app.js
-├── app.json
-├── app.wxss
-├── pages
-│   ├── home
-│   ├── entry
-│   ├── records
-│   ├── settings
-│   └── stats
-├── project.config.json
-├── sitemap.json
-└── utils
-    ├── constants.js
-    └── storage.js
-```
+Baby Diary — WeChat Mini Program
+A lightweight, local-first baby daily-care tracker built with the native WeChat Mini Program framework. It helps parents log a baby's everyday routine — feeding, sleep, temperature, baths and more — in one tap, and see the day (or week) at a glance.
+No backend, no cloud, no account. All data is stored in the Mini Program's local storage on the device, so the app works fully offline and nothing ever leaves the phone.
+Features
+One-tap quick logging from the home screen: breastfeeding (side + duration) and formula feeding (volume), solid food, sleep, body temperature, baths, diaper changes, water intake and nutritional supplements — each with its own validated entry form
+Sleep timer that keeps running after you leave the page, with a manual start/end time mode as an alternative
+Home dashboard — today's totals (milk intake, total sleep, latest temperature with a fever flag at ≥ 37.3 °C, time since the last feed), plus a reverse-chronological timeline of everything logged today; tap any entry to edit it
+Records — browse history grouped by day, filter by day / week / month / custom date range and by record type
+Statistics — today, 7-day, 30-day and custom ranges with charts for milk and sleep trends and a temperature curve, plus period-over-period comparisons (vs. yesterday / previous period)
+Baby profile — name, birth date and photo, kept on device
+Backup & restore — export all records as JSON, import them back, or clear local data from the settings page
+Tech Stack
+Native WeChat Mini Program (WXML / WXSS / JavaScript)
+Vant Weapp component library
+AntV F2 for the statistics charts, @lspriv/wx-calendar for date-range picking
+Local persistence via wx.setStorageSync — three keys: baby_records, baby_profile, baby_active_sleep
+Design
+Built for tired parents: the most frequent actions sit on the first screen, every entry flow follows the same card-based layout, and each record type has its own accent color (pink / orange / purple / blue / green) so the timeline is scannable at a glance. 78 custom icons are included under assets/icons/.
+Getting Started
+Open WeChat DevTools and choose Import Project
+Select the baby-diary-miniprogram folder in this repository
+Use your own Mini Program AppID, or a test AppID / tourist mode
+Compile and run — no server setup needed
+Project Structure
+baby-diary-miniprogram/
+├── pages/
+│   ├── home/              # dashboard: today's summary + timeline
+│   ├── entry/             # shared entry form (feeding, water, diaper, bath, supplements)
+│   ├── solid-entry/       # solid food entry
+│   ├── sleep-entry/       # sleep timer + manual entry
+│   ├── temperature-entry/ # temperature entry
+│   ├── bath-entry/        # bath entry
+│   ├── poop-entry/        # diaper / stool entry
+│   ├── records/           # history list with filters
+│   ├── stats/             # charts and period comparisons
+│   ├── settings/          # profile, backup, data management
+│   ├── profile-edit/      # baby profile editor
+│   ├── backup/            # JSON export / import
+│   └── about/             # about page
+├── utils/                 # storage layer and shared constants
+└── assets/icons/          # 78 custom icons
+License
+MIT
